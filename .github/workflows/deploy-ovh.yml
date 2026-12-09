@@ -5,6 +5,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Le CMS enregistre un reportage en plusieurs commits d'affilée : sans cette règle, chacun
+# lançait son propre déploiement (des dizaines en parallèle, qui se marchaient dessus).
+# Maintenant un seul déploiement va au bout : celui du dernier commit.
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -21,8 +28,30 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Les versions optimisées des photos (AVIF/WebP) sont longues à calculer. On les garde d'un
+      # déploiement à l'autre : seules les photos nouvelles sont traitées.
+      - name: Restore optimized images
+        id: media-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            public/media
+            src/generated/media.json
+          key: media-${{ hashFiles('content/**', 'media.config.mjs', 'scripts/lib/media-pipeline.mjs') }}
+          restore-keys: |
+            media-
+
       - name: Build site
         run: npm run build
+
+      - name: Save optimized images
+        if: ${{ always() && steps.media-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            public/media
+            src/generated/media.json
+          key: media-${{ hashFiles('content/**', 'media.config.mjs', 'scripts/lib/media-pipeline.mjs') }}
 
       - name: Deploy to OVH via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
