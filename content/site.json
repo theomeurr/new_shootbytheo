@@ -27,8 +27,11 @@
     }
   ],
   "contact": {
-    "formEndpoint": "",
-    "hiddenFields": {}
+    "formEndpoint": "https://formsubmit.co/ajax/contact@shootbytheo.com",
+    "hiddenFields": {
+      "_template": "table",
+      "_captcha": "false"
+    }
   },
   "legal": {
     "publisher": "",

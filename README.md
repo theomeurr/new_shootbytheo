@@ -236,9 +236,12 @@ Pour changer de police : installer le paquet Fontsource voulu, l'importer en tê
 
 ### Formulaire de contact
 
-Sans configuration, le bouton « Envoyer ma demande » prépare un e-mail complet dans la messagerie du
-visiteur (aucun service tiers). Pour recevoir les demandes directement, créez un formulaire chez
-[Formspree](https://formspree.io), [Web3Forms](https://web3forms.com) ou équivalent, puis :
+Le site utilise [FormSubmit](https://formsubmit.co) (gratuit, sans compte) : les demandes arrivent directement
+dans la boîte `contact@shootbytheo.com`, avec l'adresse du visiteur en « répondre à ». **À la toute première
+utilisation, FormSubmit envoie un e-mail d'activation à cette adresse : cliquez sur le lien dedans, une fois.**
+
+Sans `formEndpoint`, le bouton « Envoyer ma demande » prépare à la place un e-mail dans la messagerie du
+visiteur. Pour changer de service ([Formspree](https://formspree.io), [Web3Forms](https://web3forms.com)…) :
 
 ```json
 "contact": {
