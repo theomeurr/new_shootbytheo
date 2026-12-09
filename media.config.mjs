@@ -12,7 +12,7 @@ export default {
 
   // Formats de sortie, du plus moderne au plus compatible.
   // ['webp'] seul = traitement ~5x plus rapide et deux fois moins de fichiers.
-  formats: ['avif', 'webp'],
+  formats: ['webp'],
 
   quality: {
     avif: 60,
